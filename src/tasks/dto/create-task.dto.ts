@@ -1,4 +1,4 @@
-﻿import { IsString, IsNotEmpty, IsBoolean, IsOptional, IsIn } from 'class-validator';
+﻿import { IsString, IsNotEmpty, IsBoolean, IsOptional, IsInt, IsIn } from 'class-validator';
 
 export class CreateTaskDto {
   @IsString()
@@ -6,10 +6,13 @@ export class CreateTaskDto {
   title!: string;
 
   @IsString()
-  @IsIn(['low', 'medium', 'high'], { message: 'La prioridad debe ser low, medium o high' })
+  @IsIn(['Alta', 'Media', 'Baja'], { message: 'La prioridad debe ser Alta, Media o Baja' })
   priority!: string;
 
   @IsBoolean()
   @IsOptional()
   completed?: boolean;
+
+  @IsInt()
+  userId!: number;
 }

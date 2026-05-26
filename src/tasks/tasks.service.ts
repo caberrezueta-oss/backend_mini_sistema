@@ -8,7 +8,13 @@ export class TasksService {
   constructor(private prisma: PrismaService) {}
 
   create(createTaskDto: CreateTaskDto) {
-    return this.prisma.task.create({ data: createTaskDto });
+    const { userId, ...taskData } = createTaskDto;
+    return this.prisma.task.create({
+      data: {
+        ...taskData,
+        user: { connect: { id: userId } },
+      },
+    });
   }
 
   findAll() {
